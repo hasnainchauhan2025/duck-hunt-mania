@@ -1,0 +1,252 @@
+type Time = int;
+type SurvivalPersonalBest = 
+ record {
+   bestScore: nat;
+   bestWave: nat;
+   entry: opt SurvivalEntry;
+   gamesPlayed: nat;
+ };
+type SurvivalLeaderboardEntry = 
+ record {
+   displayName: opt text;
+   duckHits: nat;
+   misses: nat;
+   peakCombo: nat;
+   player: principal;
+   rank: nat;
+   score: nat;
+   timestamp: Time;
+   waveReached: nat;
+ };
+type SurvivalEntry = 
+ record {
+   duckHits: nat;
+   misses: nat;
+   peakCombo: nat;
+   player: principal;
+   score: nat;
+   timestamp: Time;
+   waveReached: nat;
+ };
+type SubmitSurvivalResult = 
+ variant {
+   err: text;
+   ok: record {
+         isPersonalBest: bool;
+         rank: opt nat;
+       };
+ };
+type SubmitScoreResult = 
+ variant {
+   err: text;
+   ok: record {
+         isPersonalBest: bool;
+         rank: opt nat;
+       };
+ };
+type SubmitDailyResult = 
+ variant {
+   err: text;
+   ok:
+    record {
+      isFirstCompletion: bool;
+      medal: DailyMedal;
+      reward: DailyReward;
+    };
+ };
+type SubmitChallengeResult = 
+ variant {
+   err: text;
+   ok: record {
+         isImprovement: bool;
+         medal: Medal;
+       };
+ };
+type ScoreEntry = 
+ record {
+   duckHits: nat;
+   misses: nat;
+   peakCombo: nat;
+   player: principal;
+   score: nat;
+   timestamp: Time;
+ };
+type PlayerStats = 
+ record {
+   bestClassicScore: nat;
+   bestSurvivalScore: nat;
+   bestSurvivalWave: nat;
+   classicGamesPlayed: nat;
+   dailyChallengesCompleted: nat;
+   gamesPlayed: nat;
+   goldenDucksHit: nat;
+   peakComboEver: nat;
+   survivalGamesPlayed: nat;
+   totalDuckHits: nat;
+   totalMisses: nat;
+   totalScore: nat;
+ };
+type PlayerProfile = 
+ record {
+   badges: vec Badge;
+   challengeMedals: vec ChallengeMedalEntry;
+   displayName: opt text;
+   player: principal;
+   stats: PlayerStats;
+ };
+type ObjectiveType = 
+ variant {
+   accuracy;
+   comboReach;
+   scoreTarget;
+   shootCount;
+   timeLimit;
+ };
+type Medal = 
+ variant {
+   bronze;
+   gold;
+   none;
+   silver;
+ };
+type LeaderboardEntry = 
+ record {
+   displayName: opt text;
+   duckHits: nat;
+   misses: nat;
+   peakCombo: nat;
+   player: principal;
+   rank: nat;
+   score: nat;
+   timestamp: Time;
+ };
+type DailyStatus = 
+ record {
+   completed: bool;
+   completionPct: nat;
+   medal: DailyMedal;
+   reward: DailyReward;
+ };
+type DailyReward = nat;
+type DailyObjectiveType = 
+ variant {
+   accuracy;
+   comboReach;
+   scoreTarget;
+   shootCount;
+   survivalWave;
+ };
+type DailyMedal = 
+ variant {
+   bronze;
+   gold;
+   none;
+   silver;
+ };
+type DailyHistoryEntry = 
+ record {
+   challengeId: nat;
+   challengeName: text;
+   completionPct: nat;
+   date: text;
+   medal: DailyMedal;
+   reward: DailyReward;
+   timestamp: Time;
+ };
+type DailyChallenge = 
+ record {
+   description: text;
+   id: nat;
+   name: text;
+   objectiveType: DailyObjectiveType;
+   target: nat;
+ };
+type ChallengeMedalEntry = 
+ record {
+   challengeId: nat;
+   completionPct: nat;
+   medal: Medal;
+   score: nat;
+   timeUsed: nat;
+ };
+type ChallengeDefinition = 
+ record {
+   bronzeThreshold: nat;
+   description: text;
+   goldThreshold: nat;
+   id: nat;
+   name: text;
+   objectiveType: ObjectiveType;
+   silverThreshold: nat;
+   target: nat;
+   timeLimitSeconds: nat;
+ };
+type BadgeId = 
+ variant {
+   centuryClub;
+   challengeCompletionist;
+   comboMaster;
+   dailyGrind;
+   firstDuck;
+   goldenCollector;
+   perfectAim;
+   rareFind;
+   sharpshooter;
+   speedDemon;
+   wave5Survivor;
+   wealthHoarder;
+ };
+type Badge = 
+ record {
+   description: text;
+   id: BadgeId;
+   name: text;
+   unlockedAt: opt Time;
+ };
+type AchievementEvent = 
+ variant {
+   challengeComplete: record {
+                        challengeId: nat;
+                        medal: Medal;
+                      };
+   comboReached: record {combo: nat;};
+   dailyComplete: record {count: nat;};
+   duckHit: record {isGolden: bool;};
+   gameEnd:
+    record {
+      duckHits: nat;
+      misses: nat;
+      mode: text;
+      peakCombo: nat;
+      score: nat;
+    };
+   survivalEnd: record {
+                  score: nat;
+                  waveReached: nat;
+                };
+ };
+service : {
+  checkAndUnlockAchievements: (event: AchievementEvent) -> (vec BadgeId);
+  getChallengeDefinitions: () -> (vec ChallengeDefinition) query;
+  getChallengeMedals: (player: principal) -> (vec ChallengeMedalEntry) query;
+  getDailyChallenge: () -> (DailyChallenge) query;
+  getDailyChallengeHistory: (player: principal) ->
+   (vec DailyHistoryEntry) query;
+  getDailyChallengeStatus: (player: principal) -> (DailyStatus) query;
+  getDisplayName: (player: principal) -> (opt text) query;
+  getLeaderboard: () -> (vec LeaderboardEntry) query;
+  getPersonalBest: () -> (opt ScoreEntry) query;
+  getPlayerBadges: (player: principal) -> (vec Badge) query;
+  getPlayerProfile: (player: principal) -> (PlayerProfile) query;
+  getSurvivalLeaderboard: () -> (vec SurvivalLeaderboardEntry) query;
+  getSurvivalPersonalBest: (player: principal) ->
+   (SurvivalPersonalBest) query;
+  setDisplayName: (name: text) -> ();
+  submitChallengeResult: (challengeId: nat, score: nat, completionPct: 
+   nat, timeUsed: nat) -> (SubmitChallengeResult);
+  submitDailyChallenge: (completionPct: nat) -> (SubmitDailyResult);
+  submitScore: (score: nat, duckHits: nat, misses: nat, peakCombo: nat) ->
+   (SubmitScoreResult);
+  submitSurvivalScore: (score: nat, waveReached: nat, duckHits: nat, misses:
+   nat, peakCombo: nat) -> (SubmitSurvivalResult);
+}

@@ -1,0 +1,28 @@
+{
+  "overview": "Duck Hunt Mania is a fast-paced arcade shooting gallery game where players blast ducks across a colorful cartoon sky. Shoot regular, fast, and golden ducks to rack up points and combo multipliers in a 60-second Classic Mode sprint. Scores are saved on-chain via Internet Identity for competitive global leaderboards.",
+  "features": [
+    "60-second Classic Mode timed shooting gallery",
+    "3 duck types: Regular (10pts), Fast (25pts), Golden (50pts + bonus time)",
+    "Automatic machine gun with crosshair, tracer effects, muzzle flash, and recoil",
+    "Combo multiplier system (2x/3x/5x) with hit streak counter",
+    "Feather particle effects and fall animations on duck hits",
+    "Parallax scrolling background with cartoon sky, clouds, and trees",
+    "Global leaderboard with top 100 scores stored on-chain via Internet Identity",
+    "Full HUD: score, countdown timer, combo, and hit streak",
+    "Pause menu and detailed end-game stats screen",
+    "Settings panel: volume, sensitivity, mute toggle",
+    "Desktop mouse and mobile touch controls",
+    "Upbeat arcade music and satisfying sound effects"
+  ],
+  "category": "game",
+  "tags": [
+    "game",
+    "arcade",
+    "shooting",
+    "duck-hunt",
+    "canvas",
+    "leaderboard",
+    "internet-identity"
+  ],
+  "last_updated": "2026-04-10T05:22:52.458Z"
+}

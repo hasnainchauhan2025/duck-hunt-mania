@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque", sans-serif;
+    --font-body: "General Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 0.625rem;
+
+    --background: 0.98 0 0;
+    --foreground: 0.15 0 0;
+    --card: 0.96 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 0.98 0 0;
+    --popover-foreground: 0.15 0 0;
+
+    --primary: 0.65 0.19 257;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.85 0.18 92;
+    --secondary-foreground: 0.2 0 0;
+    --muted: 0.9 0 0;
+    --muted-foreground: 0.45 0 0;
+
+    --accent: 0.55 0.28 28;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.55 0.28 28;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0 0;
+    --input: 0.92 0 0;
+    --ring: 0.65 0.19 257;
+
+    --chart-1: 0.65 0.19 257;
+    --chart-2: 0.85 0.18 92;
+    --chart-3: 0.7 0.18 142;
+    --chart-4: 0.55 0.28 28;
+    --chart-5: 0.75 0.15 180;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.65 0.19 257;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.85 0.18 92;
+    --sidebar-accent-foreground: 0.2 0 0;
+    --sidebar-border: 0.88 0 0;
+    --sidebar-ring: 0.65 0.19 257;
+  }
+
+  .dark {
+    --background: 0.12 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.16 0 0;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.2 0 0;
+    --popover-foreground: 0.95 0 0;
+
+    --primary: 0.72 0.18 257;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.88 0.17 92;
+    --secondary-foreground: 0.15 0 0;
+    --muted: 0.2 0 0;
+    --muted-foreground: 0.6 0 0;
+
+    --accent: 0.6 0.26 28;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.6 0.26 28;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.24 0 0;
+    --input: 0.24 0 0;
+    --ring: 0.72 0.18 257;
+
+    --chart-1: 0.72 0.18 257;
+    --chart-2: 0.88 0.17 92;
+    --chart-3: 0.75 0.17 142;
+    --chart-4: 0.6 0.26 28;
+    --chart-5: 0.8 0.14 180;
+
+    --sidebar: 0.16 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.72 0.18 257;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.88 0.17 92;
+    --sidebar-accent-foreground: 0.15 0 0;
+    --sidebar-border: 0.24 0 0;
+    --sidebar-ring: 0.72 0.18 257;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shadow-subtle {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .hud-overlay {
+    background: rgba(21, 21, 21, 0.85);
+    backdrop-filter: blur(4px);
+  }
+
+  .game-button {
+    @apply font-display font-bold rounded-lg transition-smooth;
+  }
+
+  .game-label {
+    @apply font-mono text-sm font-semibold tracking-wide;
+  }
+
+  /* Bottom HUD control bar — fixed at viewport bottom, never occludes gameplay */
+  .game-bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    padding: 0 12px;
+    gap: 8px;
+    flex-shrink: 0;
+    background: rgba(6, 8, 18, 0.97);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    /* Keep pointer events active so buttons work */
+    pointer-events: auto;
+  }
+
+  /* ─── Fullscreen container rules ───────────────────────────────────────────
+   * When the game container div is fullscreened, make it fill the entire screen.
+   * Also switch the bottom bar from position:fixed (viewport-relative) to
+   * position:absolute (fullscreen-element-relative) so it stays visible.
+   * Without this, position:fixed elements either disappear or misplace in fullscreen.
+   */
+  :fullscreen,
+  :-webkit-full-screen,
+  :-moz-full-screen,
+  :-ms-fullscreen {
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+    background: #000 !important;
+    overflow: hidden !important;
+  }
+
+  /* Inside fullscreen: switch bottom bar to absolute so it renders inside the fullscreen layer */
+  :fullscreen .game-bottom-bar,
+  :-webkit-full-screen .game-bottom-bar,
+  :-moz-full-screen .game-bottom-bar,
+  :-ms-fullscreen .game-bottom-bar {
+    position: absolute !important;
+  }
+
+  /* Inside fullscreen: canvas area should fill remaining height */
+  :fullscreen canvas,
+  :-webkit-full-screen canvas,
+  :-moz-full-screen canvas,
+  :-ms-fullscreen canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+}

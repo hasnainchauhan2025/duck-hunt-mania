@@ -1,0 +1,144 @@
+// Version: 1.0.0
+type BadgeId__197162917 =
+  {
+    #centuryClub;
+    #challengeCompletionist;
+    #comboMaster;
+    #dailyGrind;
+    #firstDuck;
+    #goldenCollector;
+    #perfectAim;
+    #rareFind;
+    #sharpshooter;
+    #speedDemon;
+    #wave5Survivor;
+    #wealthHoarder
+  };
+type Badge__411518910 =
+  {
+    description : Text;
+    id : BadgeId__197162917;
+    name : Text;
+    unlockedAt : ?Time__900049286
+  };
+type Badge__7087668 = Badge__411518910;
+type ChallengeMedalEntry__24202799 =
+  {
+    challengeId : Nat;
+    completionPct : Nat;
+    medal : Medal__22661924;
+    score : Nat;
+    timeUsed : Nat
+  };
+type DailyHistoryEntry__755995232 = DailyHistoryEntry__796493994;
+type DailyHistoryEntry__796493994 =
+  {
+    challengeId : Nat;
+    challengeName : Text;
+    completionPct : Nat;
+    date : Text;
+    medal : DailyMedal__572754666;
+    reward : DailyReward__737701326;
+    timestamp : Time__900049286
+  };
+type DailyMedal__572754666 = {#bronze; #gold; #none; #silver};
+type DailyReward__737701326 = Nat;
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Medal__22661924 = {#bronze; #gold; #none; #silver};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PlayerStats__606123399 =
+  {
+    bestClassicScore : Nat;
+    bestSurvivalScore : Nat;
+    bestSurvivalWave : Nat;
+    classicGamesPlayed : Nat;
+    dailyChallengesCompleted : Nat;
+    gamesPlayed : Nat;
+    goldenDucksHit : Nat;
+    peakComboEver : Nat;
+    survivalGamesPlayed : Nat;
+    totalDuckHits : Nat;
+    totalMisses : Nat;
+    totalScore : Nat
+  };
+type PlayerStats__619661215 = PlayerStats__606123399;
+type ScoreEntry__110194888 =
+  {
+    duckHits : Nat;
+    misses : Nat;
+    peakCombo : Nat;
+    player : Principal;
+    score : Nat;
+    timestamp : Time__900049286
+  };
+type ScoreEntry__937128169 = ScoreEntry__110194888;
+type SurvivalEntry__269568632 = SurvivalEntry__384208586;
+type SurvivalEntry__384208586 =
+  {
+    duckHits : Nat;
+    misses : Nat;
+    peakCombo : Nat;
+    player : Principal;
+    score : Nat;
+    timestamp : Time__900049286;
+    waveReached : Nat
+  };
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+actor {
+  stable challengeMedals :
+    {
+      var root : Node__46230540<Principal, [ChallengeMedalEntry__24202799]>;
+      var size : Nat__490723111
+    };
+  stable dailyHistory :
+    {
+      var root : Node__46230540<Principal, [DailyHistoryEntry__755995232]>;
+      var size : Nat__490723111
+    };
+  stable displayNames :
+    {var root : Node__46230540<Principal, Text>; var size : Nat__490723111};
+  stable playerBadges :
+    {
+      var root : Node__46230540<Principal, [Badge__7087668]>;
+      var size : Nat__490723111
+    };
+  stable playerStats :
+    {
+      var root : Node__46230540<Principal, PlayerStats__619661215>;
+      var size : Nat__490723111
+    };
+  stable scores :
+    {
+      var root : Node__46230540<Principal, ScoreEntry__937128169>;
+      var size : Nat__490723111
+    };
+  stable survivalGamesPlayed :
+    {var root : Node__46230540<Principal, Nat>; var size : Nat__490723111};
+  stable survivalScores :
+    {
+      var root : Node__46230540<Principal, SurvivalEntry__269568632>;
+      var size : Nat__490723111
+    };
+  stable survivalTopScores :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SurvivalEntry__269568632]];
+      var elementIndex : Nat__490723111
+    };
+  stable topScores :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ScoreEntry__937128169]];
+      var elementIndex : Nat__490723111
+    }
+};
